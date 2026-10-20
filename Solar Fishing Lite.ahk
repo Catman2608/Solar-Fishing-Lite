@@ -362,8 +362,9 @@ Gui, Font, s9 cFFFFFF Norm
 Gui, Add, Link, x60 y370, <a href="https://discord.com/invite/aMZY8yrF8r">Join Solar Macros Discord Server</a>
 Gui, Add, Link, x60 y400, <a href="https://www.youtube.com/@HexaTitanGaming/">Catman's YouTube Channel</a>
 Gui, Add, Link, x60 y430, <a href="https://catman2608.github.io/PyWare-Backend/">Catman's Solar Macro Website</a>
-Gui, Add, Link, x60 y460, <a href="https://docs.google.com/document/d/1WwWWMR-eN-R-GO42IioToHpWTgiXkLoiNE_4NeE-GsU">Upcoming Features</a>
-Gui, Add, Link, x60 y490, <a href="https://docs.google.com/document/d/1ZTDFi4jwSnJE1jq3bT1yNnnX3V-ohEOvXNOm6P1dPNU/edit?tab=t.0">Settings Guide</a>
+Gui, Add, Link, x60 y460, <a href="https://github.com/Catman2608/Solar-Fishing-Lite">Source Code</a>
+Gui, Add, Link, x60 y490, <a href="https://docs.google.com/document/d/1WwWWMR-eN-R-GO42IioToHpWTgiXkLoiNE_4NeE-GsU">Upcoming Features</a>
+Gui, Add, Link, x60 y520, <a href="https://docs.google.com/document/d/1ZTDFi4jwSnJE1jq3bT1yNnnX3V-ohEOvXNOm6P1dPNU/edit?tab=t.0">Settings Guide</a>
 
 Gui, Add, Link, x370 y370, <a href="https://discord.com/invite/vKVBbyfHTD">Join Asphalt Cake's Discord Server</a>
 Gui, Add, Link, x370 y400, <a href="https://www.youtube.com/@AsphaltCake/">Asphalt Cake's YouTube Channel</a>
