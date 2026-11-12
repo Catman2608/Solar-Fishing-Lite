@@ -1,6 +1,6 @@
 ﻿;====================================================================================================;
 ;
-;   Solar Fishing Lite V1.6
+;   Solar Fishing Lite V2026.11.1
 ;   Build: October 19th GUI revamp
 ;
 ;   LICENSE: GNU GENERAL PUBLIC LICENSE v3.0
@@ -31,9 +31,7 @@
 ;     and cannot and do not override AsphaltCake's terms for their part.
 ;
 ;     Changes made to that method in this macro: reimplemented in AutoHotkey v1; driven by
-;     AHK PixelSearch. Perfect Cast uses SolarFishingV5 prediction-mode fill tracking
-;     (green bar + white marker percentage, peak capture, predicted release).
-;     Simple and velocity perfect-cast methods from V5 are not included.
+;     AHK PixelSearch.
 ;
 ;   NO WARRANTY
 ;     This program is provided "as is", without warranty of any kind.
@@ -64,7 +62,7 @@ Gui, Color, 0x1D1D1D
 Gui, Font, s13 cFFFFFF Bold, Segoe UI
 Gui, Add, Text, x30 y10, Solar Fishing Lite
 Gui, Font, s9 cFFFFFF Norm, Segoe UI
-Gui, Add, Text, x180 y15, V1.6 - Made by Catman2608
+Gui, Add, Text, x180 y15, V2026.11.1 - Made by Catman2608
 Gui, Add, Tab2, x20 y40 w650 h550, Overview|Cast|Shake|Fish|Utilities|About
 
 ; Config List
@@ -77,6 +75,7 @@ Loop, Files, %A_ScriptDir%\configs\*.ini
 }
 
 ; Remove trailing |
+configs := LTrim(configs, "|")
 configs := RTrim(configs, "|")
 
 ; Top Bar
@@ -158,8 +157,8 @@ Gui, Add, Edit, x420 y160 w100 vGreenCastTolerance cBlack, 16
 Gui, Add, Text, x300 y190, Tolerance:
 Gui, Add, Edit, x420 y190 w100 vWhiteCastTolerance cBlack, 20
 
-Gui, Add, Button, x530 y160 w22 h22 gPickColors vPickGreenCast, 💧
-Gui, Add, Button, x530 y190 w22 h22 gPickColors vPickWhiteCast, 💧
+Gui, Add, Button, x530 y160 w22 h22 gPickColors vPickGreenCast, 💉
+Gui, Add, Button, x530 y190 w22 h22 gPickColors vPickWhiteCast, 💉
 
 Gui, Add, Button, x560 y160 w22 h22 gResetColor, ⟳
 Gui, Add, Button, x560 y190 w22 h22 gResetColor, ⟳
@@ -212,7 +211,7 @@ Gui, Add, Edit, x180 y160 w100 vShakeColor cBlack, 0xFFFFFF
 Gui, Add, Text, x300 y160, Tolerance:
 Gui, Add, Edit, x420 y160 w100 vShakeTolerance cBlack, 5
 
-Gui, Add, Button, x530 y160 w22 h22 gPickColors vPickShake, 💧
+Gui, Add, Button, x530 y160 w22 h22 gPickColors vPickShake, 💉
 
 Gui, Add, Button, x560 y160 w22 h22 gResetColor, ⟳
 
@@ -240,16 +239,16 @@ Gui, Add, GroupBox, x40 y110 w610 h160, Color Options (0xBBGGRR)
 Gui, Font, s9 cWhite Norm
 
 Gui, Add, Text, x60 y130, Left Bar:
-Gui, Add, Edit, x180 y130 w100 vLeftColor cBlack, 0xF1F1F1
+Gui, Add, Edit, x180 y130 w100 vBarColor cBlack, 0xF1F1F1
 
 Gui, Add, Text, x60 y160, Right Bar:
-Gui, Add, Edit, x180 y160 w100 vRightColor cBlack, 0xF1F1F1
+Gui, Add, Edit, x180 y160 w100 vBarColor2 cBlack, 0xFFFFFF
 
 Gui, Add, Text, x60 y190, Arrow:
-Gui, Add, Edit, x180 y190 w100 vArrowColor cBlack, 0xF1F1F1
+Gui, Add, Edit, x180 y190 w100 vArrowColor cBlack, 0x878584
 
 Gui, Add, Text, x60 y220, Fish:
-Gui, Add, Edit, x180 y220 w100 vFishColor cBlack, 0xF1F1F1
+Gui, Add, Edit, x180 y220 w100 vFishColor cBlack, 0x5B4B43
 
 Gui, Add, Text, x300 y130, Tolerance:
 Gui, Add, Edit, x420 y130 w100 vLeftTolerance cBlack, 8
@@ -263,10 +262,10 @@ Gui, Add, Edit, x420 y190 w100 vArrowTolerance cBlack, 8
 Gui, Add, Text, x300 y220, Tolerance:
 Gui, Add, Edit, x420 y220 w100 vFishTolerance cBlack, 8
 
-Gui, Add, Button, x530 y130 w22 h22 gPickColors vPickLeft, 💧
-Gui, Add, Button, x530 y160 w22 h22 gPickColors vPickRight, 💧
-Gui, Add, Button, x530 y190 w22 h22 gPickColors vPickArrow, 💧
-Gui, Add, Button, x530 y220 w22 h22 gPickColors vPickFish, 💧
+Gui, Add, Button, x530 y130 w22 h22 gPickColors vPickLeft, 💉
+Gui, Add, Button, x530 y160 w22 h22 gPickColors vPickRight, 💉
+Gui, Add, Button, x530 y190 w22 h22 gPickColors vPickArrow, 💉
+Gui, Add, Button, x530 y220 w22 h22 gPickColors vPickFish, 💉
 
 Gui, Add, Button, x560 y130 w22 h22 gResetColor, ⟳
 Gui, Add, Button, x560 y160 w22 h22 gResetColor, ⟳
@@ -825,8 +824,8 @@ PickColors:
     ColorTargets := {PickGreenCast: "GreenCastColor"
                    , PickWhiteCast: "WhiteCastColor"
                    , PickShake: "ShakeColor"
-                   , PickLeft: "LeftColor"
-                   , PickRight: "RightColor"
+                   , PickLeft: "BarColor"
+                   , PickRight: "BarColor2"
                    , PickArrow: "ArrowColor"
                    , PickFish: "FishColor"}
 
@@ -869,8 +868,8 @@ SaveSettings:
     } else {
         SettingsFile := A_ScriptDir . "/configs/" . ActiveConfig . ".ini"
     }
-    IniWrite, %LeftColor%, %SettingsFile%, Settings, LeftColor
-    IniWrite, %RightColor%, %SettingsFile%, Settings, RightColor
+    IniWrite, %BarColor%, %SettingsFile%, Settings, BarColor
+    IniWrite, %BarColor2%, %SettingsFile%, Settings, BarColor2
     IniWrite, %ArrowColor%, %SettingsFile%, Settings, ArrowColor
     IniWrite, %FishColor%, %SettingsFile%, Settings, FishColor
     IniWrite, %ShakeColor%, %SettingsFile%, Settings, ShakeColor
@@ -922,8 +921,8 @@ LoadSettings() {
     } else {
         SettingsFile := A_ScriptDir . "/configs/" . ActiveConfig . ".ini"
     }
-    IniRead, LeftColor, %SettingsFile%, Settings, LeftColor, 0xF1F1F1
-    IniRead, RightColor, %SettingsFile%, Settings, RightColor, 0xFFFFFF
+    IniRead, BarColor, %SettingsFile%, Settings, BarColor, 0xF1F1F1
+    IniRead, BarColor2, %SettingsFile%, Settings, BarColor2, 0xFFFFFF
     IniRead, ArrowColor, %SettingsFile%, Settings, ArrowColor, 0x878584
     IniRead, FishColor, %SettingsFile%, Settings, FishColor, 0x5B4B43
     IniRead, ShakeColor, %SettingsFile%, Settings, ShakeColor, 0xFFFFFF
@@ -973,8 +972,8 @@ LoadSettings() {
     if (BagSpam = "ERROR" || BagSpam = "")
         BagSpam := 0
 
-    GuiControl,, LeftColor, %LeftColor%
-    GuiControl,, RightColor, %RightColor%
+    GuiControl,, BarColor, %BarColor%
+    GuiControl,, BarColor2, %BarColor2%
     GuiControl,, ArrowColor, %ArrowColor%
     GuiControl,, FishColor, %FishColor%
     GuiControl,, ShakeColor, %ShakeColor%
@@ -1223,7 +1222,7 @@ Calculations:
     ToolTip, %WindowWidth% %WindowHeight%, %WindowWidth%, %WindowHeight%, 18
 
     ToolTip, Made By Catman2608, %ToolTipX%, %ToolTip1%, 1
-    ToolTip, Solar Fishing V1.6 Lite, %ToolTipX%, %ToolTip2%, 2
+    ToolTip, Solar Fishing V2026.11.1 Lite, %ToolTipX%, %ToolTip2%, 2
     ToolTip, Runtime: 0h 0m 0s, %ToolTipX%, %ToolTip3%, 3
 
     ToolTip, Press "%StartKey%" to start, %TooltipX%, %Tooltip4%, 4
@@ -1251,9 +1250,11 @@ ToolTip, , , , 18
 if (AutoZoomIn = 1) {
     ToolTip, Current Task: Auto Zoom In, %ToolTipX%, %ToolTip6%, 6
     Loop, 20 {
-        Send, {wheelup}
+        Send, {wheeldown}
+        Sleep, 10
     }
-    Send, {wheeldown}
+    Send, {wheelup}
+    Sleep, 10
 }
 ; Main loop
 Loop {
@@ -1293,7 +1294,7 @@ Loop {
     ToolTip, Shake Mode: %ShakeMode%, %ToolTipX%, %ToolTip7%, 7
     CurrentFailsafeCounter := 0
     Loop, %ShakeFailsafe% {
-        PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishLeftColorTolerance%, Fast
+        PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishBarColorTolerance%, Fast
         if (ErrorLevel = 0) {
             break
         }
@@ -1311,8 +1312,7 @@ Loop {
 return
 
 PerfectCast:
-    ; Prediction-mode perfect cast (SolarFishingV5._execute_cast_perfect "prediction").
-    ; Do not port V5 simple or velocity methods here.
+    ; Prediction-mode perfect cast
     TimeoutDuration := CastTimeout / CastScanDelay
     if (TimeoutDuration < 1) {
         TimeoutDuration := 1
@@ -1581,7 +1581,7 @@ EnterMinigame:
             break
         }
         ; Left Bar
-        PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %LeftColor%, %LeftTolerance%, Fast
+        PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor%, %LeftTolerance%, Fast
         LeftFound := ErrorLevel
         ; Right Bar (Optimization: Calculate bar size after 10 frames and use cached width)
         RightBarCounter += 1
@@ -1589,18 +1589,18 @@ EnterMinigame:
             RightBarCounter := 0
         }
         if (RightBarCounter = 0) {
-            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %RightColor%, %RightTolerance%, Fast
+            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %BarColor2%, %RightTolerance%, Fast
             RightFound := ErrorLevel
         } else {
             RightX := LeftX + LastBarSize
             RightFound := 0
         }
         if (LeftFound = 1) {
-            PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %RightColor%, %RightTolerance%, Fast
+            PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor2%, %RightTolerance%, Fast
             LeftFound := ErrorLevel
         }
         if (RightFound = 1) {
-            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %LeftColor%, %LeftTolerance%, Fast
+            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %BarColor%, %LeftTolerance%, Fast
             RightFound := ErrorLevel
         }
         if (LeftFound = 0 and RightFound = 0) {

@@ -73,10 +73,10 @@ Gui, Add, Text, x60 y240, Initial Control:
 Gui, Add, Edit, x220 y240 w100 vInitialControl cBlack, 0
 
 Gui, Add, Text, x60 y270, Left Bar Color:
-Gui, Add, Edit, x220 y270 w100 vLeftColor cBlack, 0xF1F1F1
+Gui, Add, Edit, x220 y270 w100 vBarColor cBlack, 0xF1F1F1
 
 Gui, Add, Text, x60 y300, Right Bar Color:
-Gui, Add, Edit, x220 y300 w100 vRightColor cBlack, 0xFFFFFF
+Gui, Add, Edit, x220 y300 w100 vBarColor2 cBlack, 0xFFFFFF
 
 Gui, Add, Text, x60 y330, Arrow Color:
 Gui, Add, Edit, x220 y330 w100 vArrowColor cBlack, 0x878584
@@ -260,8 +260,8 @@ SaveSettings:
         SettingsFile := A_ScriptDir . "/Configs/" . ActiveConfig . ".ini"
     }
     IniWrite, %InitialControl%, %SettingsFile%, Settings, InitialControl
-    IniWrite, %LeftColor%, %SettingsFile%, Settings, LeftColor
-    IniWrite, %RightColor%, %SettingsFile%, Settings, RightColor
+    IniWrite, %BarColor%, %SettingsFile%, Settings, BarColor
+    IniWrite, %BarColor2%, %SettingsFile%, Settings, BarColor2
     IniWrite, %ArrowColor%, %SettingsFile%, Settings, ArrowColor
     IniWrite, %FishColor%, %SettingsFile%, Settings, FishColor
     IniWrite, %ShakeColor%, %SettingsFile%, Settings, ShakeColor
@@ -304,8 +304,8 @@ LoadSettings() {
         SettingsFile := A_ScriptDir . "/Configs/" . ActiveConfig . ".ini"
     }
     IniRead, InitialControl, %SettingsFile%, Settings, InitialControl, 0
-    IniRead, LeftColor, %SettingsFile%, Settings, LeftColor, 0xF1F1F1
-    IniRead, RightColor, %SettingsFile%, Settings, RightColor, 0xFFFFFF
+    IniRead, BarColor, %SettingsFile%, Settings, BarColor, 0xF1F1F1
+    IniRead, BarColor2, %SettingsFile%, Settings, BarColor2, 0xFFFFFF
     IniRead, ArrowColor, %SettingsFile%, Settings, ArrowColor, 0x878584
     IniRead, FishColor, %SettingsFile%, Settings, FishColor, 0x5B4B43
     IniRead, ShakeColor, %SettingsFile%, Settings, ShakeColor, 0xFFFFFF
@@ -336,8 +336,8 @@ LoadSettings() {
     IniRead, KD, %SettingsFile%, Settings, KD, 0.07
 
     GuiControl,, InitialControl, %InitialControl%
-    GuiControl,, LeftColor, %LeftColor%
-    GuiControl,, RightColor, %RightColor%
+    GuiControl,, BarColor, %BarColor%
+    GuiControl,, BarColor2, %BarColor2%
     GuiControl,, ArrowColor, %ArrowColor%
     GuiControl,, FishColor, %FishColor%
     GuiControl,, ShakeColor, %ShakeColor%
@@ -524,7 +524,7 @@ Loop {
     ToolTip, Shake Mode: %ShakeMode%, %ToolTipX%, %ToolTip7%, 7
     CurrentFailsafeCounter := 0
     Loop, %ShakeFailsafe% {
-        PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishLeftColorTolerance%, Fast
+        PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishBarColorTolerance%, Fast
         if (ErrorLevel = 0) {
             break
         }
@@ -607,7 +607,7 @@ EnterMinigame:
         if (CacheFailsafe > 20) {
             break
         }
-        PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %LeftColor%, %BarTolerance%, Fast
+        PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor%, %BarTolerance%, Fast
         BarFound := ErrorLevel
         if (BarFound = 0) {
             ToolTip, Detection Source: Bar, %ToolTipX%, %ToolTip8%, 8

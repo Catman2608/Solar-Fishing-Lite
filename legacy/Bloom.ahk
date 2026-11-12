@@ -191,9 +191,9 @@ Gui, Font, c0xE87B07 Bold
 Gui, Add, GroupBox, x20 y270 w350 h140, Detection Tolerance
 Gui, Font, cWhite Norm
 Gui, Add, Text, x40 y300, Fish Bar Tolerance:
-Gui, Add, Edit, x180 y297 w100 vFishLeftColorTolerance cBlack, 5
+Gui, Add, Edit, x180 y297 w100 vFishBarColorTolerance cBlack, 5
 Gui, Add, Text, x40 y335, White Bar Tolerance:
-Gui, Add, Edit, x180 y332 w100 vWhiteLeftColorTolerance cBlack, 15
+Gui, Add, Edit, x180 y332 w100 vWhiteBarColorTolerance cBlack, 15
 Gui, Add, Text, x40 y370, Arrow Tolerance:
 Gui, Add, Edit, x180 y367 w100 vArrowColorTolerance cBlack, 6
 Gui, Add, Link, x420 y190, <a href="https://docs.google.com/document/d/17qkxS2nzCXO8k-tvT_s-w4UF_GiqZbgOzAWNFsbUZI8/edit?usp=sharing">Open Minigame Guide</a>
@@ -253,10 +253,10 @@ Gui, Add, GroupBox, x420 y60 w360 h290, Bar Colors
 Gui, Font, cWhite Norm
 
 Gui, Add, Text, x440 y90, Bar Color (in 0xBBGGRR):
-Gui, Add, Edit, x600 y90 w100 vLeftColor cBlack, 0xFFFFFF
+Gui, Add, Edit, x600 y90 w100 vBarColor cBlack, 0xFFFFFF
 
 Gui, Add, Text, x440 y130, Bar Color 2 (in 0xBBGGRR):
-Gui, Add, Edit, x600 y130 w100 vLeftColor2 cBlack, 0x00FC43
+Gui, Add, Edit, x600 y130 w100 vBarColor2 cBlack, 0x00FC43
 
 Gui, Add, Text, x440 y170, Arrow Color (in 0xBBGGRR):
 Gui, Add, Edit, x600 y170 w100 vArrowColor cBlack, 0x878584
@@ -362,8 +362,8 @@ SaveSettings:
     IniWrite, %Resilience%, %SettingsFileName%, Minigame, Resilience
     IniWrite, %Control%, %SettingsFileName%, Minigame, Control
     IniWrite, %NegativeControl%, %SettingsFileName%, Minigame, NegativeControl
-    IniWrite, %FishLeftColorTolerance%, %SettingsFileName%, Minigame, FishLeftColorTolerance
-    IniWrite, %WhiteLeftColorTolerance%, %SettingsFileName%, Minigame, WhiteLeftColorTolerance
+    IniWrite, %FishBarColorTolerance%, %SettingsFileName%, Minigame, FishBarColorTolerance
+    IniWrite, %WhiteBarColorTolerance%, %SettingsFileName%, Minigame, WhiteBarColorTolerance
     IniWrite, %ArrowColorTolerance%, %SettingsFileName%, Minigame, ArrowColorTolerance
 
     IniWrite, %ScanDelay%, %SettingsFileName%, Minigame, ScanDelay
@@ -383,9 +383,9 @@ SaveSettings:
     IniWrite, %RightAnkleBreakMultiplier%, %SettingsFileName%, Minigame, RightAnkleBreakMultiplier
     IniWrite, %LeftAnkleBreakMultiplier%, %SettingsFileName%, Minigame, LeftAnkleBreakMultiplier
 
-    IniWrite, %LeftColor%, %SettingsFileName%, Others, LeftColor
-    IniWrite, %LeftColor2%, %SettingsFileName%, Others, LeftColor2
-    IniWrite, %LeftColor3%, %SettingsFileName%, Others, LeftColor3
+    IniWrite, %BarColor%, %SettingsFileName%, Others, BarColor
+    IniWrite, %BarColor2%, %SettingsFileName%, Others, BarColor2
+    IniWrite, %BarColor3%, %SettingsFileName%, Others, BarColor3
     IniWrite, %ArrowColor%, %SettingsFileName%, Others, ArrowColor
     IniWrite, %ArrowColor2%, %SettingsFileName%, Others, ArrowColor2
     IniWrite, %FishColor%, %SettingsFileName%, Others, FishColor
@@ -426,8 +426,8 @@ LoadSettings:
     IniRead, lResilience, %SettingsFileName%, Minigame, Resilience
     IniRead, lControl, %SettingsFileName%, Minigame, Control
     IniRead, lNegativeControl, %SettingsFileName%, Minigame, NegativeControl
-    IniRead, lFishLeftColorTolerance, %SettingsFileName%, Minigame, FishLeftColorTolerance
-    IniRead, lWhiteLeftColorTolerance, %SettingsFileName%, Minigame, WhiteLeftColorTolerance
+    IniRead, lFishBarColorTolerance, %SettingsFileName%, Minigame, FishBarColorTolerance
+    IniRead, lWhiteBarColorTolerance, %SettingsFileName%, Minigame, WhiteBarColorTolerance
     IniRead, lArrowColorTolerance, %SettingsFileName%, Minigame, ArrowColorTolerance
 
     IniRead, lScanDelay, %SettingsFileName%, Minigame, ScanDelay
@@ -447,9 +447,9 @@ LoadSettings:
     IniRead, lRightAnkleBreakMultiplier, %SettingsFileName%, Minigame, RightAnkleBreakMultiplier
     IniRead, lLeftAnkleBreakMultiplier, %SettingsFileName%, Minigame, LeftAnkleBreakMultiplier
 
-    IniRead, lLeftColor, %SettingsFileName%, Others, LeftColor
-    IniRead, lLeftColor2, %SettingsFileName%, Others, LeftColor2
-    IniRead, lLeftColor3, %SettingsFileName%, Others, LeftColor3
+    IniRead, lBarColor, %SettingsFileName%, Others, BarColor
+    IniRead, lBarColor2, %SettingsFileName%, Others, BarColor2
+    IniRead, lBarColor3, %SettingsFileName%, Others, BarColor3
     IniRead, lArrowColor, %SettingsFileName%, Others, ArrowColor
     IniRead, lArrowColor2, %SettingsFileName%, Others, ArrowColor2
     IniRead, lFishColor, %SettingsFileName%, Others, FishColor
@@ -486,8 +486,8 @@ LoadSettings:
         GuiControl,, Resilience, %lResilience%
         GuiControl,, Control, %lControl%
         GuiControl,, NegativeControl, %lNegativeControl% 
-        GuiControl,, FishLeftColorTolerance, %lFishLeftColorTolerance%
-        GuiControl,, WhiteLeftColorTolerance, %lWhiteLeftColorTolerance%
+        GuiControl,, FishBarColorTolerance, %lFishBarColorTolerance%
+        GuiControl,, WhiteBarColorTolerance, %lWhiteBarColorTolerance%
         GuiControl,, ArrowColorTolerance, %lArrowColorTolerance%
 
         GuiControl,, ScanDelay, %lScanDelay%
@@ -507,10 +507,10 @@ LoadSettings:
         GuiControl,, RightAnkleBreakMultiplier, %lRightAnkleBreakMultiplier%
         GuiControl,, LeftAnkleBreakMultiplier, %lLeftAnkleBreakMultiplier%
         
-        GuiControl,, LeftColor3, %lLeftColor3%
+        GuiControl,, BarColor3, %lBarColor3%
 
-        GuiControl,, LeftColor, %lLeftColor%
-        GuiControl,, LeftColor2, %lLeftColor2%
+        GuiControl,, BarColor, %lBarColor%
+        GuiControl,, BarColor2, %lBarColor2%
         GuiControl,, ArrowColor, %lArrowColor%
         GuiControl,, ArrowColor2, %lArrowColor2%
         GuiControl,, FishColor, %lFishColor%
@@ -566,8 +566,8 @@ Gui, Hide
     IniRead, lResilience, %SettingsFileName%, Minigame, Resilience
     IniRead, lControl, %SettingsFileName%, Minigame, Control
     IniRead, lNegativeControl, %SettingsFileName%, Minigame, NegativeControl
-    IniRead, lFishLeftColorTolerance, %SettingsFileName%, Minigame, FishLeftColorTolerance
-    IniRead, lWhiteLeftColorTolerance, %SettingsFileName%, Minigame, WhiteLeftColorTolerance
+    IniRead, lFishBarColorTolerance, %SettingsFileName%, Minigame, FishBarColorTolerance
+    IniRead, lWhiteBarColorTolerance, %SettingsFileName%, Minigame, WhiteBarColorTolerance
     IniRead, lArrowColorTolerance, %SettingsFileName%, Minigame, ArrowColorTolerance
 
     IniRead, lScanDelay, %SettingsFileName%, Minigame, ScanDelay
@@ -587,9 +587,9 @@ Gui, Hide
     IniRead, lRightAnkleBreakMultiplier, %SettingsFileName%, Minigame, RightAnkleBreakMultiplier
     IniRead, lLeftAnkleBreakMultiplier, %SettingsFileName%, Minigame, LeftAnkleBreakMultiplier
 
-    IniRead, lLeftColor, %SettingsFileName%, Others, LeftColor
-    IniRead, lLeftColor2, %SettingsFileName%, Others, LeftColor2
-    IniRead, lLeftColor3, %SettingsFileName%, Others, LeftColor3
+    IniRead, lBarColor, %SettingsFileName%, Others, BarColor
+    IniRead, lBarColor2, %SettingsFileName%, Others, BarColor2
+    IniRead, lBarColor3, %SettingsFileName%, Others, BarColor3
     IniRead, lArrowColor, %SettingsFileName%, Others, ArrowColor
     IniRead, lArrowColor2, %SettingsFileName%, Others, ArrowColor2
     IniRead, lFishColor, %SettingsFileName%, Others, FishColor
@@ -714,12 +714,12 @@ ToolTip19 := (WindowHeight/2)+(20*9)
 ToolTip20 := (WindowHeight/2)+(20*10)
 
 ; FIXED: Added quotes around string comparisons
-if (LeftColor3 = "Mossjaw") {
-    CurrentLeftColor3 := 0x5C745F
-} else if (LeftColor3 = "Kraken") {
-    CurrentLeftColor3 := 0x8AD142
-} else if (LeftColor3 = "Ancient Kraken") {
-    CurrentLeftColor3 := 0x2D376F
+if (BarColor3 = "Mossjaw") {
+    CurrentBarColor3 := 0x5C745F
+} else if (BarColor3 = "Kraken") {
+    CurrentBarColor3 := 0x8AD142
+} else if (BarColor3 = "Ancient Kraken") {
+    CurrentBarColor3 := 0x2D376F
 }
 
 Navigation := "Off"  ; FIXED: Added quotes around string
@@ -848,10 +848,10 @@ HalfScreenWidth := WindowWidth / 2
 HalfBarSize := WhiteBarSize / 2
 
     ; Bar Color detection (center of the bar)
-    LeftColorX := HalfScreenWidth - HalfBarSize + 9
-    LeftColorY := WindowHeight / 1.1701
-    PixelGetColor, CurrentLeftColor, LeftColorX, LeftColorY
-    ToolTip, Bar Color: %CurrentLeftColor%, %ToolTipX%, %ToolTip10%, 10
+    BarColorX := HalfScreenWidth - HalfBarSize + 9
+    BarColorY := WindowHeight / 1.1701
+    PixelGetColor, CurrentBarColor, BarColorX, BarColorY
+    ToolTip, Bar Color: %CurrentBarColor%, %ToolTipX%, %ToolTip10%, 10
 
     ; Arrow 1 (left arrow) detection
     ArrowColorY := WindowHeight / 1.1663
@@ -881,7 +881,7 @@ CleanSettings := ""
 Loop, Parse, SettingsContent, `n, `r
 {
     Line := Trim(A_LoopField)
-    if (Line = "" || RegExMatch(Line, "^(LeftColor|ArrowColor|ArrowColor2|FishColor)="))
+    if (Line = "" || RegExMatch(Line, "^(BarColor|ArrowColor|ArrowColor2|FishColor)="))
         continue
     CleanSettings .= Line . "`n"
 }
@@ -893,7 +893,7 @@ NewSettingsContent := CleanSettings
 if (NewSettingsContent != "")
     NewSettingsContent .= "`n"
     
-NewSettingsContent .= "LeftColor=" . CurrentLeftColor . "`n"
+NewSettingsContent .= "BarColor=" . CurrentBarColor . "`n"
 NewSettingsContent .= "ArrowColor=" . ArrowColor . "`n"
 NewSettingsContent .= "ArrowColor2=" . ArrowColor2 . "`n" 
 NewSettingsContent .= "FishColor=" . FishColor
@@ -903,7 +903,7 @@ FileDelete, %SettingsFileName%
 FileAppend, %NewSettingsContent%, %SettingsFileName%
 
 ; Update GUI controls
-GuiControl,, LeftColor, %CurrentLeftColor%
+GuiControl,, BarColor, %CurrentBarColor%
 GuiControl,, ArrowColor, %ArrowColor%
 GuiControl,, ArrowColor2, %ArrowColor2%
 GuiControl,, FishColor, %FishColor%
@@ -1197,7 +1197,7 @@ if (ForceReset)
 Sleep, %ClickScanDelay%
 
 ; --- Detect minigame trigger color ---
-PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %DetectionColor%, %FishLeftColorTolerance%, Fast
+PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %DetectionColor%, %FishBarColorTolerance%, Fast
 if !ErrorLevel
 {
     SetTimer, ClickShakeFailsafe, off
@@ -1288,7 +1288,7 @@ if (ForceReset)
 Sleep, %NavigationSpamDelay%
 
 ; --- Minigame trigger detection ---
-PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %DetectionColor%, %FishLeftColorTolerance%, Fast
+PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %DetectionColor%, %FishBarColorTolerance%, Fast
 if !ErrorLevel
 {
     SetTimer, NavigationShakeFailsafe, off
@@ -1335,7 +1335,7 @@ if (ForceReset)
 }
 
 ; --- Detect minigame trigger (same as others) ---
-PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %DetectionColor%, %FishLeftColorTolerance%, Fast
+PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %DetectionColor%, %FishBarColorTolerance%, Fast
 if !ErrorLevel
 {
     SetTimer, WaitShakeFailsafe, off
@@ -1356,16 +1356,16 @@ BarMinigame:
 Sleep, %BaitDelay%
 
 ; Try first color
-PixelSearch, FoundX, FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %LeftColor2%, %WhiteLeftColorTolerance%, Fast
+PixelSearch, FoundX, FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor2%, %WhiteBarColorTolerance%, Fast
 if (!ErrorLevel) {
-    PixelGetColor, CurrentLeftColor, FoundX, FoundY
-    CurrentLeftColor := LeftColor2
+    PixelGetColor, CurrentBarColor, FoundX, FoundY
+    CurrentBarColor := BarColor2
 } else {
     ; Try second color
-    PixelSearch, FoundX, FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %LeftColor%, %WhiteLeftColorTolerance%, Fast
+    PixelSearch, FoundX, FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor%, %WhiteBarColorTolerance%, Fast
     if (!ErrorLevel) {
-        PixelGetColor, CurrentLeftColor, FoundX, FoundY
-        CurrentLeftColor := LeftColor
+        PixelGetColor, CurrentBarColor, FoundX, FoundY
+        CurrentBarColor := BarColor
     }
 }
 
@@ -1386,13 +1386,13 @@ if (Sera = true) {
 }
 
 if (RandomRod = true) {
-    PixelSearch, BarAreaX, BarAreaY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %ArrowColor2%, %WhiteLeftColorTolerance%, Fast
+    PixelSearch, BarAreaX, BarAreaY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %ArrowColor2%, %WhiteBarColorTolerance%, Fast
     ; Hold left click for 100 ms
     Send, {LButton down}
     Sleep, 50
 
     ; While holding left click, find the arrow color
-    PixelSearch, ArrowAreaX, ArrowAreaY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %ArrowColor2%, %WhiteLeftColorTolerance%, Fast
+    PixelSearch, ArrowAreaX, ArrowAreaY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %ArrowColor2%, %WhiteBarColorTolerance%, Fast
     Sleep, 50
 
     ; Release right click
@@ -1582,7 +1582,7 @@ BarMinigameAction:
 
 BarMinigame2:
     Sleep, 1
-    PixelSearch, FishX, FishY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishLeftColorTolerance%, Fast
+    PixelSearch, FishX, FishY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishBarColorTolerance%, Fast
     if !ErrorLevel
     {
         ToolTip, +, %FishX%, %FishBarToolTipHeight%, 20
@@ -1618,7 +1618,7 @@ BarMinigame2:
             }
             return
         }
-        PixelSearch, BarX, BarY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %LeftColor%, %WhiteLeftColorTolerance%, Fast
+        PixelSearch, BarX, BarY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor%, %WhiteBarColorTolerance%, Fast
         if !ErrorLevel
         {
             ToolTip, , , , 18

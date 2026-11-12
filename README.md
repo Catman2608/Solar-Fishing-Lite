@@ -1,4 +1,4 @@
-# Solar Fishing Lite V1.6
+# Solar Fishing Lite V2026.11.1
 
 LICENSE: GNU GENERAL PUBLIC LICENSE v3.0
 Copyright (C) 2026 Catman2608

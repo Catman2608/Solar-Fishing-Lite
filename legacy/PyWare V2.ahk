@@ -200,9 +200,9 @@ myGui.SetFont("c0xE87B07 Bold")
 myGui.Add("GroupBox", "x20 y270 w350 h140", "Detection Tolerance")
 myGui.SetFont("cWhite Norm")
 myGui.Add("Text", "x40 y300", "Fish Bar Tolerance:")
-ogcEditFishLeftColorTolerance := myGui.Add("Edit", "x180 y297 w100 vFishLeftColorTolerance cBlack", "5")
+ogcEditFishBarColorTolerance := myGui.Add("Edit", "x180 y297 w100 vFishBarColorTolerance cBlack", "5")
 myGui.Add("Text", "x40 y335", "White Bar Tolerance:")
-ogcEditWhiteLeftColorTolerance := myGui.Add("Edit", "x180 y332 w100 vWhiteLeftColorTolerance cBlack", "15")
+ogcEditWhiteBarColorTolerance := myGui.Add("Edit", "x180 y332 w100 vWhiteBarColorTolerance cBlack", "15")
 myGui.Add("Text", "x40 y370", "Arrow Tolerance:")
 ogcEditArrowColorTolerance := myGui.Add("Edit", "x180 y367 w100 vArrowColorTolerance cBlack", "6")
 myGui.Add("Link", "x420 y190", "<a href=`"https://docs.google.com/document/d/17qkxS2nzCXO8k-tvT_s-w4UF_GiqZbgOzAWNFsbUZI8/edit?usp=sharing`">Open Minigame Guide</a>")
@@ -262,10 +262,10 @@ myGui.Add("GroupBox", "x420 y60 w360 h290", "Bar Colors")
 myGui.SetFont("cWhite Norm")
 
 myGui.Add("Text", "x440 y90", "Bar Color (in 0xBBGGRR):")
-ogcEditLeftColor := myGui.Add("Edit", "x600 y90 w100 vLeftColor cBlack", "0xFFFFFF")
+ogcEditBarColor := myGui.Add("Edit", "x600 y90 w100 vBarColor cBlack", "0xFFFFFF")
 
 myGui.Add("Text", "x440 y130", "Bar Color 2 (in 0xBBGGRR):")
-ogcEditLeftColor2 := myGui.Add("Edit", "x600 y130 w100 vLeftColor2 cBlack", "0x00FC43")
+ogcEditBarColor2 := myGui.Add("Edit", "x600 y130 w100 vBarColor2 cBlack", "0x00FC43")
 
 myGui.Add("Text", "x440 y170", "Arrow Color (in 0xBBGGRR):")
 ogcEditArrowColor := myGui.Add("Edit", "x600 y170 w100 vArrowColor cBlack", "0x878584")
@@ -318,8 +318,8 @@ global ; V1toV2: Made function global
     ScanDelay := oSaved.ScanDelay
     SideBarRatio := oSaved.SideBarRatio
     SideDelay := oSaved.SideDelay
-    FishLeftColorTolerance := oSaved.FishLeftColorTolerance
-    WhiteLeftColorTolerance := oSaved.WhiteLeftColorTolerance
+    FishBarColorTolerance := oSaved.FishBarColorTolerance
+    WhiteBarColorTolerance := oSaved.WhiteBarColorTolerance
     ArrowColorTolerance := oSaved.ArrowColorTolerance
     StableRightMultiplier := oSaved.StableRightMultiplier
     StableRightDivision := oSaved.StableRightDivision
@@ -334,8 +334,8 @@ global ; V1toV2: Made function global
     Sera := oSaved.Sera
     SeraCycles := oSaved.SeraCycles
     RandomRod := oSaved.RandomRod
-    LeftColor := oSaved.LeftColor
-    LeftColor2 := oSaved.LeftColor2
+    BarColor := oSaved.BarColor
+    BarColor2 := oSaved.BarColor2
     ArrowColor := oSaved.ArrowColor
     ArrowColor2 := oSaved.ArrowColor2
     FishColor := oSaved.FishColor
@@ -372,8 +372,8 @@ global ; V1toV2: Made function global
     ScanDelay := oSaved.ScanDelay
     SideBarRatio := oSaved.SideBarRatio
     SideDelay := oSaved.SideDelay
-    FishLeftColorTolerance := oSaved.FishLeftColorTolerance
-    WhiteLeftColorTolerance := oSaved.WhiteLeftColorTolerance
+    FishBarColorTolerance := oSaved.FishBarColorTolerance
+    WhiteBarColorTolerance := oSaved.WhiteBarColorTolerance
     ArrowColorTolerance := oSaved.ArrowColorTolerance
     StableRightMultiplier := oSaved.StableRightMultiplier
     StableRightDivision := oSaved.StableRightDivision
@@ -388,8 +388,8 @@ global ; V1toV2: Made function global
     Sera := oSaved.Sera
     SeraCycles := oSaved.SeraCycles
     RandomRod := oSaved.RandomRod
-    LeftColor := oSaved.LeftColor
-    LeftColor2 := oSaved.LeftColor2
+    BarColor := oSaved.BarColor
+    BarColor2 := oSaved.BarColor2
     ArrowColor := oSaved.ArrowColor
     ArrowColor2 := oSaved.ArrowColor2
     FishColor := oSaved.FishColor
@@ -460,8 +460,8 @@ global ; V1toV2: Made function global
     ScanDelay := oSaved.ScanDelay
     SideBarRatio := oSaved.SideBarRatio
     SideDelay := oSaved.SideDelay
-    FishLeftColorTolerance := oSaved.FishLeftColorTolerance
-    WhiteLeftColorTolerance := oSaved.WhiteLeftColorTolerance
+    FishBarColorTolerance := oSaved.FishBarColorTolerance
+    WhiteBarColorTolerance := oSaved.WhiteBarColorTolerance
     ArrowColorTolerance := oSaved.ArrowColorTolerance
     StableRightMultiplier := oSaved.StableRightMultiplier
     StableRightDivision := oSaved.StableRightDivision
@@ -476,8 +476,8 @@ global ; V1toV2: Made function global
     Sera := oSaved.Sera
     SeraCycles := oSaved.SeraCycles
     RandomRod := oSaved.RandomRod
-    LeftColor := oSaved.LeftColor
-    LeftColor2 := oSaved.LeftColor2
+    BarColor := oSaved.BarColor
+    BarColor2 := oSaved.BarColor2
     ArrowColor := oSaved.ArrowColor
     ArrowColor2 := oSaved.ArrowColor2
     FishColor := oSaved.FishColor
@@ -515,8 +515,8 @@ global ; V1toV2: Made function global
     IniWrite(Resilience, SettingsFileName, "Minigame", "Resilience")  ; Fixed spelling
     IniWrite(Control, SettingsFileName, "Minigame", "Control")
     IniWrite(NegativeControl, SettingsFileName, "Minigame", "NegativeControl") ; FIXED
-    IniWrite(FishLeftColorTolerance, SettingsFileName, "Minigame", "FishLeftColorTolerance")
-    IniWrite(WhiteLeftColorTolerance, SettingsFileName, "Minigame", "WhiteLeftColorTolerance")
+    IniWrite(FishBarColorTolerance, SettingsFileName, "Minigame", "FishBarColorTolerance")
+    IniWrite(WhiteBarColorTolerance, SettingsFileName, "Minigame", "WhiteBarColorTolerance")
     IniWrite(ArrowColorTolerance, SettingsFileName, "Minigame", "ArrowColorTolerance")
 
     IniWrite(ScanDelay, SettingsFileName, "Minigame", "ScanDelay")
@@ -536,8 +536,8 @@ global ; V1toV2: Made function global
     IniWrite(RightAnkleBreakMultiplier, SettingsFileName, "Minigame", "RightAnkleBreakMultiplier")
     IniWrite(LeftAnkleBreakMultiplier, SettingsFileName, "Minigame", "LeftAnkleBreakMultiplier")
 
-    IniWrite(LeftColor, SettingsFileName, "Others", "LeftColor")
-    IniWrite(LeftColor2, SettingsFileName, "Others", "LeftColor2")
+    IniWrite(BarColor, SettingsFileName, "Others", "BarColor")
+    IniWrite(BarColor2, SettingsFileName, "Others", "BarColor2")
     IniWrite(ArrowColor, SettingsFileName, "Others", "ArrowColor")
     IniWrite(ArrowColor2, SettingsFileName, "Others", "ArrowColor2")
     IniWrite(FishColor, SettingsFileName, "Others", "FishColor")
@@ -580,8 +580,8 @@ global ; V1toV2: Made function global
     lResilience := IniRead(SettingsFileName, "Minigame", "Resilience")    ; Fixed spelling
     lControl := IniRead(SettingsFileName, "Minigame", "Control")
     lNegativeControl := IniRead(SettingsFileName, "Minigame", "NegativeControl")
-    lFishLeftColorTolerance := IniRead(SettingsFileName, "Minigame", "FishLeftColorTolerance")
-    lWhiteLeftColorTolerance := IniRead(SettingsFileName, "Minigame", "WhiteLeftColorTolerance")
+    lFishBarColorTolerance := IniRead(SettingsFileName, "Minigame", "FishBarColorTolerance")
+    lWhiteBarColorTolerance := IniRead(SettingsFileName, "Minigame", "WhiteBarColorTolerance")
     lArrowColorTolerance := IniRead(SettingsFileName, "Minigame", "ArrowColorTolerance")
 
     lScanDelay := IniRead(SettingsFileName, "Minigame", "ScanDelay")
@@ -601,8 +601,8 @@ global ; V1toV2: Made function global
     lRightAnkleBreakMultiplier := IniRead(SettingsFileName, "Minigame", "RightAnkleBreakMultiplier")
     lLeftAnkleBreakMultiplier := IniRead(SettingsFileName, "Minigame", "LeftAnkleBreakMultiplier")
 
-    lLeftColor := IniRead(SettingsFileName, "Others", "LeftColor")
-    lLeftColor2 := IniRead(SettingsFileName, "Others", "LeftColor2")
+    lBarColor := IniRead(SettingsFileName, "Others", "BarColor")
+    lBarColor2 := IniRead(SettingsFileName, "Others", "BarColor2")
     lArrowColor := IniRead(SettingsFileName, "Others", "ArrowColor")
     lArrowColor2 := IniRead(SettingsFileName, "Others", "ArrowColor2")
     lFishColor := IniRead(SettingsFileName, "Others", "FishColor")
@@ -637,8 +637,8 @@ global ; V1toV2: Made function global
     ScanDelay := oSaved.ScanDelay
     SideBarRatio := oSaved.SideBarRatio
     SideDelay := oSaved.SideDelay
-    FishLeftColorTolerance := oSaved.FishLeftColorTolerance
-    WhiteLeftColorTolerance := oSaved.WhiteLeftColorTolerance
+    FishBarColorTolerance := oSaved.FishBarColorTolerance
+    WhiteBarColorTolerance := oSaved.WhiteBarColorTolerance
     ArrowColorTolerance := oSaved.ArrowColorTolerance
     StableRightMultiplier := oSaved.StableRightMultiplier
     StableRightDivision := oSaved.StableRightDivision
@@ -653,8 +653,8 @@ global ; V1toV2: Made function global
     Sera := oSaved.Sera
     SeraCycles := oSaved.SeraCycles
     RandomRod := oSaved.RandomRod
-    LeftColor := oSaved.LeftColor
-    LeftColor2 := oSaved.LeftColor2
+    BarColor := oSaved.BarColor
+    BarColor2 := oSaved.BarColor2
     ArrowColor := oSaved.ArrowColor
     ArrowColor2 := oSaved.ArrowColor2
     FishColor := oSaved.FishColor
@@ -683,8 +683,8 @@ global ; V1toV2: Made function global
     ogcCheckboxPerfectCast.Value := lPerfectCast
 
     ogcCheckboxNegativeControl.Value := lNegativeControl
-    ogcEditFishLeftColorTolerance.Value := lFishLeftColorTolerance
-    ogcEditWhiteLeftColorTolerance.Value := lWhiteLeftColorTolerance
+    ogcEditFishBarColorTolerance.Value := lFishBarColorTolerance
+    ogcEditWhiteBarColorTolerance.Value := lWhiteBarColorTolerance
     ogcEditArrowColorTolerance.Value := lArrowColorTolerance
 
     ogcEditScanDelay.Value := lScanDelay
@@ -705,8 +705,8 @@ global ; V1toV2: Made function global
     ogcEditLeftAnkleBreakMultiplier.Value := lLeftAnkleBreakMultiplier
     
 
-    ogcEditLeftColor.Value := lLeftColor
-    ogcEditLeftColor2.Value := lLeftColor2
+    ogcEditBarColor.Value := lBarColor
+    ogcEditBarColor2.Value := lBarColor2
     ogcEditArrowColor.Value := lArrowColor
     ogcEditArrowColor2.Value := lArrowColor2
     ogcEditFishColor.Value := lFishColor
@@ -771,8 +771,8 @@ myGui.Hide()
     lResilience := IniRead(SettingsFileName, "Minigame", "Resilience")    ; Fixed spelling
     lControl := IniRead(SettingsFileName, "Minigame", "Control")
     lNegativeControl := IniRead(SettingsFileName, "Minigame", "NegativeControl")
-    lFishLeftColorTolerance := IniRead(SettingsFileName, "Minigame", "FishLeftColorTolerance")
-    lWhiteLeftColorTolerance := IniRead(SettingsFileName, "Minigame", "WhiteLeftColorTolerance")
+    lFishBarColorTolerance := IniRead(SettingsFileName, "Minigame", "FishBarColorTolerance")
+    lWhiteBarColorTolerance := IniRead(SettingsFileName, "Minigame", "WhiteBarColorTolerance")
     lArrowColorTolerance := IniRead(SettingsFileName, "Minigame", "ArrowColorTolerance")
 
     lScanDelay := IniRead(SettingsFileName, "Minigame", "ScanDelay")
@@ -792,8 +792,8 @@ myGui.Hide()
     lRightAnkleBreakMultiplier := IniRead(SettingsFileName, "Minigame", "RightAnkleBreakMultiplier")
     lLeftAnkleBreakMultiplier := IniRead(SettingsFileName, "Minigame", "LeftAnkleBreakMultiplier")
 
-    lLeftColor := IniRead(SettingsFileName, "Others", "LeftColor")
-    lLeftColor2 := IniRead(SettingsFileName, "Others", "LeftColor2")
+    lBarColor := IniRead(SettingsFileName, "Others", "BarColor")
+    lBarColor2 := IniRead(SettingsFileName, "Others", "BarColor2")
     lArrowColor := IniRead(SettingsFileName, "Others", "ArrowColor")
     lArrowColor2 := IniRead(SettingsFileName, "Others", "ArrowColor2")
     lFishColor := IniRead(SettingsFileName, "Others", "FishColor")
@@ -1048,10 +1048,10 @@ HalfScreenWidth := WindowWidth / 2
 HalfBarSize := WhiteBarSize / 2
 
     ; Bar Color detection (center of the bar)
-    LeftColorX := HalfScreenWidth - HalfBarSize + 9
-    LeftColorY := WindowHeight / 1.1701
-    CurrentLeftColor := PixelGetColor(LeftColorX, LeftColorY) ; V1toV2: Now returns RGB instead of BGR
-    ToolTip("Bar Color: " CurrentLeftColor, ToolTipX, ToolTip10, 10)
+    BarColorX := HalfScreenWidth - HalfBarSize + 9
+    BarColorY := WindowHeight / 1.1701
+    CurrentBarColor := PixelGetColor(BarColorX, BarColorY) ; V1toV2: Now returns RGB instead of BGR
+    ToolTip("Bar Color: " CurrentBarColor, ToolTipX, ToolTip10, 10)
 
     ; Arrow 1 (left arrow) detection
     ArrowColorY := WindowHeight / 1.1663
@@ -1081,7 +1081,7 @@ CleanSettings := ""
 Loop Parse, SettingsContent, "`n", "`r"
 {
     Line := Trim(A_LoopField)
-    if (Line = "" || RegExMatch(Line, "^(LeftColor|ArrowColor|ArrowColor2|FishColor)="))
+    if (Line = "" || RegExMatch(Line, "^(BarColor|ArrowColor|ArrowColor2|FishColor)="))
         continue
     CleanSettings .= Line . "`n"
 }
@@ -1093,7 +1093,7 @@ NewSettingsContent := CleanSettings
 if (NewSettingsContent != "")
     NewSettingsContent .= "`n"
     
-NewSettingsContent .= "LeftColor=" . CurrentLeftColor . "`n"
+NewSettingsContent .= "BarColor=" . CurrentBarColor . "`n"
 NewSettingsContent .= "ArrowColor=" . ArrowColor . "`n"
 NewSettingsContent .= "ArrowColor2=" . ArrowColor2 . "`n" 
 NewSettingsContent .= "FishColor=" . FishColor
@@ -1103,7 +1103,7 @@ FileDelete(SettingsFileName)
 FileAppend(NewSettingsContent, SettingsFileName)
 
 ; Update GUI controls
-ogcEditLeftColor.Value := CurrentLeftColor
+ogcEditBarColor.Value := CurrentBarColor
 ogcEditArrowColor.Value := ArrowColor
 ogcEditArrowColor2.Value := ArrowColor2
 ogcEditFishColor.Value := FishColor
@@ -1559,16 +1559,16 @@ BarMinigame:
 Sleep(BaitDelay)
 
 ; Try first color
-ErrorLevel := !PixelSearch(&FoundX, &FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, LeftColor2) ; V1toV2: Converted colour to RGB format
+ErrorLevel := !PixelSearch(&FoundX, &FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, BarColor2) ; V1toV2: Converted colour to RGB format
 if (!ErrorLevel) {
-    CurrentLeftColor := PixelGetColor(FoundX, FoundY) ; V1toV2: Now returns RGB instead of BGR
-    CurrentLeftColor := LeftColor2
+    CurrentBarColor := PixelGetColor(FoundX, FoundY) ; V1toV2: Now returns RGB instead of BGR
+    CurrentBarColor := BarColor2
 } else {
     ; Try second color
-    ErrorLevel := !PixelSearch(&FoundX, &FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, LeftColor) ; V1toV2: Converted colour to RGB format
+    ErrorLevel := !PixelSearch(&FoundX, &FoundY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, BarColor) ; V1toV2: Converted colour to RGB format
     if (!ErrorLevel) {
-        CurrentLeftColor := PixelGetColor(FoundX, FoundY) ; V1toV2: Now returns RGB instead of BGR
-        CurrentLeftColor := LeftColor
+        CurrentBarColor := PixelGetColor(FoundX, FoundY) ; V1toV2: Now returns RGB instead of BGR
+        CurrentBarColor := BarColor
     }
 }
 
@@ -1823,7 +1823,7 @@ global ; V1toV2: Made function global
             }
             return
         }
-        ErrorLevel := !PixelSearch(&BarX, &BarY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, LeftColor) ; V1toV2: Converted colour to RGB format
+        ErrorLevel := !PixelSearch(&BarX, &BarY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, BarColor) ; V1toV2: Converted colour to RGB format
         if !ErrorLevel
         {
             ToolTip(, , , 18)

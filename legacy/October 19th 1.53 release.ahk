@@ -117,10 +117,10 @@ Gui, Font, s9 cWhite Norm
 Gui, Add, Button, x60 y270 w100 h22 gPickColors, 🖌 Pick Colors
 
 Gui, Add, Text, x60 y300, Left Bar Color:
-Gui, Add, Edit, x220 y300 w100 vLeftColor cBlack, 0xF1F1F1
+Gui, Add, Edit, x220 y300 w100 vBarColor cBlack, 0xF1F1F1
 
 Gui, Add, Text, x60 y330, Right Bar Color:
-Gui, Add, Edit, x220 y330 w100 vRightColor cBlack, 0xFFFFFF
+Gui, Add, Edit, x220 y330 w100 vBarColor2 cBlack, 0xFFFFFF
 
 Gui, Add, Text, x60 y360, Arrow Color:
 Gui, Add, Edit, x220 y360 w100 vArrowColor cBlack, 0x878584
@@ -791,8 +791,8 @@ SaveSettings:
     } else {
         SettingsFile := A_ScriptDir . "/configs/" . ActiveConfig . ".ini"
     }
-    IniWrite, %LeftColor%, %SettingsFile%, Settings, LeftColor
-    IniWrite, %RightColor%, %SettingsFile%, Settings, RightColor
+    IniWrite, %BarColor%, %SettingsFile%, Settings, BarColor
+    IniWrite, %BarColor2%, %SettingsFile%, Settings, BarColor2
     IniWrite, %ArrowColor%, %SettingsFile%, Settings, ArrowColor
     IniWrite, %FishColor%, %SettingsFile%, Settings, FishColor
     IniWrite, %ShakeColor%, %SettingsFile%, Settings, ShakeColor
@@ -839,8 +839,8 @@ LoadSettings() {
     } else {
         SettingsFile := A_ScriptDir . "/configs/" . ActiveConfig . ".ini"
     }
-    IniRead, LeftColor, %SettingsFile%, Settings, LeftColor, 0xF1F1F1
-    IniRead, RightColor, %SettingsFile%, Settings, RightColor, 0xFFFFFF
+    IniRead, BarColor, %SettingsFile%, Settings, BarColor, 0xF1F1F1
+    IniRead, BarColor2, %SettingsFile%, Settings, BarColor2, 0xFFFFFF
     IniRead, ArrowColor, %SettingsFile%, Settings, ArrowColor, 0x878584
     IniRead, FishColor, %SettingsFile%, Settings, FishColor, 0x5B4B43
     IniRead, ShakeColor, %SettingsFile%, Settings, ShakeColor, 0xFFFFFF
@@ -875,8 +875,8 @@ LoadSettings() {
     IniRead, KD, %SettingsFile%, Settings, KD, 0.07
     IniRead, DiscordWebhooks, %SettingsFile%, Settings, DiscordWebhooks, 0
 
-    GuiControl,, LeftColor, %LeftColor%
-    GuiControl,, RightColor, %RightColor%
+    GuiControl,, BarColor, %BarColor%
+    GuiControl,, BarColor2, %BarColor2%
     GuiControl,, ArrowColor, %ArrowColor%
     GuiControl,, FishColor, %FishColor%
     GuiControl,, ShakeColor, %ShakeColor%
@@ -1135,7 +1135,7 @@ Loop {
     ToolTip, Shake Mode: %ShakeMode%, %ToolTipX%, %ToolTip7%, 7
     CurrentFailsafeCounter := 0
     Loop, %ShakeFailsafe% {
-        PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishLeftColorTolerance%, Fast
+        PixelSearch,,, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %FishColor%, %FishBarColorTolerance%, Fast
         if (ErrorLevel = 0) {
             break
         }
@@ -1421,7 +1421,7 @@ EnterMinigame:
             break
         }
         ; Left Bar
-        PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %LeftColor%, %LeftTolerance%, Fast
+        PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor%, %LeftTolerance%, Fast
         LeftFound := ErrorLevel
         ; Right Bar (Optimization: Calculate bar size after 10 frames and use cached width)
         RightBarCounter += 1
@@ -1429,18 +1429,18 @@ EnterMinigame:
             RightBarCounter := 0
         }
         if (RightBarCounter = 0) {
-            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %RightColor%, %RightTolerance%, Fast
+            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %BarColor2%, %RightTolerance%, Fast
             RightFound := ErrorLevel
         } else {
             RightX := LeftX + LastBarSize
             RightFound := 0
         }
         if (LeftFound = 1) {
-            PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %RightColor%, %RightTolerance%, Fast
+            PixelSearch, LeftX, LeftY, FishBarLeft, FishBarTop, FishBarRight, FishBarBottom, %BarColor2%, %RightTolerance%, Fast
             LeftFound := ErrorLevel
         }
         if (RightFound = 1) {
-            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %LeftColor%, %LeftTolerance%, Fast
+            PixelSearch, RightX, RightY, FishBarRight, FishBarBottom, FishBarLeft, FishBarTop, %BarColor%, %LeftTolerance%, Fast
             RightFound := ErrorLevel
         }
         if (LeftFound = 0 and RightFound = 0) {
