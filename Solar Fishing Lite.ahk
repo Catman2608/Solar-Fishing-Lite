@@ -331,14 +331,14 @@ Gui, Font, s9 cFFFFFF Bold
 Gui, Add, GroupBox, x40 y110 w600 h220, About this macro
 Gui, Font, s9 cFFFFFF Norm
 
-Gui, Add, Picture, x60 y130 w48 h48, % mainDir "images\\Catman.png"
+Gui, Add, Picture, x60 y130 w48 h48, % A_ScriptDir . "\images\Catman.png"
 Gui, Font, s9 cFFD700 Bold
 Gui, Add, Text, x120 y130 w350, Catman2608
 Gui, Font, s9 cFFC0CB Bold
 Gui, Add, Text, x120 y150 w350, Creator, Design and Development.
 Gui, Font, s9 cFFFFFF Norm
 
-Gui, Add, Picture, x60 y190 w48 h48, % mainDir "images\\AsphaltCake.png"
+Gui, Add, Picture, x60 y190 w48 h48, % A_ScriptDir . "\images\AsphaltCake.png"
 Gui, Font, s9 cFFD700 Bold
 Gui, Add, Text, x120 y190 w350, Asphalt Cake
 Gui, Font, s9 cFFC0CB Bold
@@ -1046,6 +1046,13 @@ LoadGlobalSettings() {
     IniRead, EquipmentBagKey, %GlobalSettingsFile%, Settings, EquipmentBagKey, 2
     IniRead, HotkeyState, %GlobalSettingsFile%, Settings, HotkeyState, 0
 
+    if (StartKey == "") {
+        StartKey := "F5"
+    }
+    if (StopKey == "") {
+        StopKey := "F7"
+    }
+
     GuiControl,, StartKey, %StartKey%
     GuiControl,, StopKey, %StopKey%
     GuiControl,, FishingRodKey, %FishingRodKey%
@@ -1057,12 +1064,8 @@ LoadGlobalSettings() {
     GuiControl, Hide, AddRodCancelButton
 
     ; Bind the hotkeys on load (always on in this version)
-    if (StartKey != "") {
-        Hotkey, %StartKey%, StartMacro, On
-    }
-    if (StopKey != "") {
-        Hotkey, %StopKey%, StopMacro, On
-    }
+    Hotkey, %StartKey%, StartMacro, On
+    Hotkey, %StopKey%, StopMacro, On
 
     ; MsgBox, Loaded Global Settings at %GlobalSettingsFile%
     return
