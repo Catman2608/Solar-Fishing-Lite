@@ -1,31 +1,34 @@
-# Solar Fishing Lite V2026.12.1
-# Build: December 10th CalVer Update
+# Solar Fishing Lite Macro by Catman2608
+An AutoHotKey macro for the Roblox game "Fisch"
 
-(Note: When modifying the code, you can choose to license your work under the license below or the license in LICENSE.txt)
+## 📋 Prerequisites
+- **AutoHotKey v1.1** (NOT v2.0) - [Download here](https://www.autohotkey.com/)
+- A **private server** is recommended for macroing
+- Make sure to **unplug any controllers** from your PC as they can interfere with the macro
 
-# YOU MAY:
-  - Use this macro for your own personal use.
-  - Read the source and reuse PARTS of it in your own projects, provided that "Catman2608" is
-    credited visibly somewhere in that project's user interface.
+## ⚙️ Installation
 
-# YOU MAY NOT:
-  - Redistribute this macro, modified or unmodified, in whole or in substantial part.
-  - Publish a modified build of it, or present it as your own work.
-  - Remove, hide or alter the credits shown in the About tab.
-  - Sell it, or put it behind payment, subscription or paid access of any kind.
+1. **Install AutoHotKey**
+   - Download and run the AutoHotKey v1.1 installer from the link above
 
-# PORTIONS FROM OTHER PROJECTS
-  Perfect Cast Release Logic and Predictive Controller
-  is adapted from IRUS COMET and IRUS IDIOTPROOF by AsphaltCake.
-    Source:  https://www.youtube.com/@AsphaltCake
-  Those portions remain subject to AsphaltCake's own terms, which permit sharing
-  modifications with attribution. The restrictions above apply to Catman2608's original work
-  and cannot and do not override AsphaltCake's terms for their part.
+2. **Download the Macro**
+   - Scroll up and go to Code -> Download ZIP.
 
-  Changes made to that method in this macro: reimplemented in AutoHotkey v1 driven by
-  AHK PixelSearch.
+3. **Extract the Files**
+   - Extract the downloaded ZIP file to your desired location (DO NOT run the macro from within the ZIP file)
 
-# NO WARRANTY
-  Provided "as is", without warranty of any kind. Automating a game may breach its rules.
-  You use this at your own risk, and the author accepts no responsibility for any
-  consequence to your account.
+## 🎮 Setup Instructions
+
+Before running the macro, ensure you have completed the following steps:
+
+- ✅ Extract the macro files to a folder on your computer
+- ✅ Set Roblox to **Windowed Fullscreen** mode (NOT fullscreen)
+- ✅ Enable **UI Navigation** in your Roblox settings
+- ✅ Install **AutoHotKey v1.1** (not v2.0)
+- ✅ Unplug any **controllers** from your PC
+
+---
+
+## 🛠️ Easy Fix for several rods
+
+For some rods that detect the Fish icon instead of the Fish line, please go to the Overview tab and enable Extend Top Area.

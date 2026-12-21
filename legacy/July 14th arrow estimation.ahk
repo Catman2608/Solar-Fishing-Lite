@@ -199,7 +199,7 @@ Gui, Font, s9 cFFFFFF Bold
 Gui, Add, GroupBox, x40 y110 w600 h160, About this macro
 Gui, Font, s9 cFFFFFF Norm
 
-Gui, Add, Picture, x60 y130 w48 h48, % mainDir "Images\\PyWareGardening.png"
+Gui, Add, Picture, x60 y130 w48 h48, % mainDir "Images\\PyWareFishing.png"
 Gui, Font, s9 cFFD700 Bold
 Gui, Add, Text, x110 y130 w350, Catman2608
 Gui, Font, s9 cFFC0CB Bold

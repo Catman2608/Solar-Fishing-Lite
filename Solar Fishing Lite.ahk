@@ -1,25 +1,32 @@
 ﻿;====================================================================================================;
 ;
-;   Solar Fishing Lite V2026.12.1
-;   Build: December 10th CalVer Update
+;   Solar Fishing Lite V2026.12.2
+;   Build: December 21st Add Rod Fix
 ;
-;   YOU MAY:
-;     - Use this macro for your own personal use.
-;     - Read the source and reuse PARTS of it in your own projects, provided that "Catman2608" is
-;       credited visibly somewhere in that project's user interface.
+;    ✅ YOU ARE ALLOWED TO:
+;       • Use SOLAR FISHING for personal purposes
+;       • Study and reverse engineer the code for educational purposes
+;       • Modify the code for your own personal use
+;       • Share your modifications with proper attribution
 ;
-;   YOU MAY NOT:
-;     - Redistribute this macro, modified or unmodified, in whole or in substantial part.
-;     - Publish a modified build of it, or present it as your own work.
-;     - Remove, hide or alter the credits shown in the About tab.
-;     - Sell it, or put it behind payment, subscription or paid access of any kind.
+;    ❌ YOU ARE NOT ALLOWED TO:
+;       • Repackage or redistribute this software as your own
+;       • Remove or modify credits to the original author (Catman2608)
+;       • Sell or monetize this software or its derivatives
+;       • Claim ownership of the original codebase
+;
+;    ⚠️ IF YOU SHARE MODIFICATIONS:
+;       • You MUST credit Catman2608 as the original author
+;       • You MUST link to the original source (YOUTUBE CHANNEL)
+;       • You MUST clearly indicate what changes you made
+;       • You may NOT claim the entire work as your own creation
 ;
 ;   SOURCE CODE
 ;     Official source code repository: https://github.com/Catman2608/Solar-Fishing-Lite
 ;
 ;   PORTIONS FROM OTHER PROJECTS
 ;     Perfect Cast Release Logic and Predictive Controller
-;     is adapted from IRUS COMET and IRUS IDIOTPROOF by AsphaltCake.
+;     is adapted from IRUS IDIOTPROOF by AsphaltCake.
 ;       Source:  https://www.youtube.com/@AsphaltCake
 ;     Those portions remain subject to AsphaltCake's own terms, which permit sharing
 ;     modifications with attribution. The restrictions above apply to Catman2608's original work
@@ -29,9 +36,9 @@
 ;     AHK PixelSearch.
 ;
 ;   NO WARRANTY
-;     Provided "as is", without warranty of any kind. Automating a game may breach its rules.
-;     You use this at your own risk, and the author accepts no responsibility for any
-;     consequence to your account.
+;    • The author is NOT liable for any damages, or account issues
+;    • No guarantee of functionality, compatibility, or performance
+;    • Use of this software is entirely at your own risk
 ;
 ;====================================================================================================;
 
@@ -47,6 +54,25 @@ CoordMode, ToolTip, Relative
 CoordMode, Pixel, Relative
 CoordMode, Mouse, Relative
 
+; Prevent users from opening the file in the archive
+if (InStr(A_ScriptDir, ".zip\") || InStr(A_ScriptDir, ".rar\") || InStr(A_ScriptDir, ".7z\")) {
+    MsgBox, 0x40030, Extract Files Required, You must extract the files from the ZIP archive first!`n`nThe macro cannot save settings while running from inside a ZIP file.`n`nPlease:`n1. Right-click the ZIP file`n2. Select "Extract All"`n3. Run the macro from the extracted folder
+    ExitApp
+}
+
+FileAppend, , %A_ScriptDir%\test_write.tmp
+if (ErrorLevel) {
+    if (InStr(A_ScriptDir, "Downloads") && (InStr(A_ScriptDir, "Compressed") || InStr(A_ScriptDir, "Temp"))) {
+        MsgBox, 0x40030, Extract Files Required, It appears you're running from a compressed/temporary folder.`n`nPlease extract all files to a regular folder (like Desktop or Documents) before running the macro.`n`nCurrent location: %A_ScriptDir%
+        ExitApp
+    } else {
+        MsgBox, 0x40030, Permission Error, Cannot write to current directory: %A_ScriptDir%`n`nTry:`n1. Moving the files to Desktop or Documents`n2. Running as Administrator`n3. Extracting from ZIP if compressed
+        ExitApp
+    }
+} else {
+    FileDelete, %A_ScriptDir%\test_write.tmp
+}
+
 ; GUI (0xRRGGBB)
 
 Gui, +Resize +MinSize
@@ -54,7 +80,7 @@ Gui, Color, 0x070F13
 Gui, Font, s13 cFFFFFF Bold, Segoe UI
 Gui, Add, Text, x30 y10, Solar Fishing Lite
 Gui, Font, s9 cFFFFFF Norm, Segoe UI
-Gui, Add, Text, x180 y15, V2026.12.1 - Made by Catman2608
+Gui, Add, Text, x180 y15, V2026.12.2 - Made by Catman2608
 Gui, Add, Tab2, x20 y40 w650 h550, Overview|Cast|Shake|Fish|Utilities|About
 
 ; Config List
@@ -79,10 +105,6 @@ Gui, Add, Button, x440 y10 w20 h22 gImportConfig vImportConfigButton, 📂
 Gui, Add, Button, x470 y10 w20 h22 gExportConfig vExportConfigButton, 💾
 Gui, Add, DropDownList, x500 y10 w150 h100 vActiveConfig cBlack gConfigChange, %configs%
 
-; Add Rod
-Gui, Add, Edit, x440 y10 w150 vAddRodName cBlack, Rod Name
-Gui, Add, Button, x600 y10 w20 h22 gAddRodConfirm vAddRodConfirmButton, ✔️
-Gui, Add, Button, x630 y10 w20 h22 gShowConfigList vAddRodCancelButton, ❌
 
 ; Overview Tab
 Gui, Tab, Overview
@@ -112,7 +134,7 @@ Gui, Add, Text, x370 y160, Equipment Bag Key:
 Gui, Add, Edit, x530 y160 w100 vEquipmentBagKey cBlack, 2
 
 Gui, Font, s9 c0x413BF5 Bold
-Gui, Add, GroupBox, x40 y250 w300 h130, Basic Options
+Gui, Add, GroupBox, x40 y250 w300 h160, Basic Options
 Gui, Font, s9 cWhite Norm
 
 Gui, Add, Text, x60 y270, Auto Select Rod:
@@ -123,6 +145,9 @@ Gui, Add, Checkbox, x220 y300 vAutoZoomIn, Enable
 
 Gui, Add, Text, x60 y330, Bag Spam:
 Gui, Add, Checkbox, x220 y330 vBagSpam, Enable
+
+Gui, Add, Text, x60 y360, Extend Top Area:
+Gui, Add, Checkbox, x220 y360 vExtendTopArea, Enable
 
 ; Cast Tab
 Gui, Tab, Cast
@@ -639,15 +664,52 @@ ExportConfig:
 Return
 
 AddRod:
-    GuiControl, Hide, AddRodButton
-    GuiControl, Hide, DeleteRodButton
-    GuiControl, Hide, ResetSettingsButton
-    GuiControl, Hide, ActiveConfig
+    InputBox, RodName, Add Rod, Enter the name of the new rod:,, 300, 140,,,,, Rod Name
+    if (ErrorLevel)  ; User cancelled
+        return
 
-    ; Show the Add Rod prompt
-    GuiControl, Show, AddRodName
-    GuiControl, Show, AddRodConfirmButton
-    GuiControl, Show, AddRodCancelButton
+    RodName := Trim(RodName)
+
+    ; Don't allow an empty name
+    if (RodName = "") {
+        MsgBox, 48, Add Rod, Please enter a rod name.
+        return
+    }
+
+    ; Remove characters that aren't valid/safe for a Windows filename
+    if RegExMatch(RodName, "[\\/:*?""<>|]") {
+        MsgBox, 48, Add Rod, The rod name contains invalid characters.
+        return
+    }
+
+    ConfigPath := A_ScriptDir "\configs\" RodName ".ini"
+
+    ; Don't overwrite an existing rod
+    if FileExist(ConfigPath) {
+        MsgBox, 48, Add Rod, A rod named "%RodName%" already exists.
+        return
+    }
+
+    ; Create the new config file
+    FileAppend,, %ConfigPath%
+
+    ; Add the new rod to the config list
+    if (configs = "")
+        configs := RodName
+    else
+        configs .= "|" RodName
+
+    ; Update the dropdown
+    GuiControl,, ActiveConfig, % "|" configs
+    GuiControl, ChooseString, ActiveConfig, %RodName%
+
+    ; Make the new rod the active configuration
+    ActiveConfig := RodName
+
+    ; Save the current settings to the new config
+    GoSub, SaveSettings
+
+    MsgBox, 64, Add Rod, Rod "%RodName%" has been added and is now active.
 return
 
 DeleteRod:
@@ -732,70 +794,6 @@ ResetSettings:
     MsgBox, 64, Reset Config, "%ResetConfig%" has been reset to its default settings.
 return
 
-AddRodConfirm:
-    Gui, Submit, NoHide
-
-    ; Get and clean the rod name
-    RodName := Trim(AddRodName)
-
-    ; Don't allow an empty name
-    if (RodName = "") {
-        MsgBox, 48, Add Rod, Please enter a rod name.
-        return
-    }
-
-    ; Remove characters that aren't valid/safe for a Windows filename
-    if RegExMatch(RodName, "[\\/:*?""<>|]") {
-        MsgBox, 48, Add Rod, The rod name contains invalid characters.
-        return
-    }
-
-    ConfigPath := A_ScriptDir "\configs\" RodName ".ini"
-
-    ; Don't overwrite an existing rod
-    if FileExist(ConfigPath) {
-        MsgBox, 48, Add Rod, A rod named "%RodName%" already exists.
-        return
-    }
-
-    ; Create the new config file
-    FileAppend,, %ConfigPath%
-
-    ; Add the new rod to the config list
-    if (configs = "")
-        configs := RodName
-    else
-        configs .= "|" RodName
-
-    ; Update the dropdown
-    GuiControl,, ActiveConfig, % "|" configs
-    GuiControl, ChooseString, ActiveConfig, %RodName%
-
-    ; Make the new rod the active configuration
-    ActiveConfig := RodName
-
-    ; Save the current settings to the new config
-    GoSub, SaveSettings
-
-    ; Clear the add-rod field
-    GuiControl,, AddRodName
-
-    ; Return to the normal top bar
-    GoSub, ShowConfigList
-return
-
-ShowConfigList:
-    GuiControl, Show, AddRodButton
-    GuiControl, Show, DeleteRodButton
-    GuiControl, Show, ResetSettingsButton
-    GuiControl, Show, ActiveConfig
-
-    GuiControl, Hide, AddRodName
-    GuiControl, Hide, AddRodConfirmButton
-    GuiControl, Hide, AddRodCancelButton
-
-    GuiControl,, AddRodName
-return
 
 PickColors:
     ; Map eyedropper buttons to color edit controls
@@ -860,6 +858,7 @@ SaveSettings:
     IniWrite, %AutoSelectRod%, %SettingsFile%, Settings, AutoSelectRod
     IniWrite, %AutoZoomIn%, %SettingsFile%, Settings, AutoZoomIn
     IniWrite, %BagSpam%, %SettingsFile%, Settings, BagSpam
+    IniWrite, %ExtendTopArea%, %SettingsFile%, Settings, ExtendTopArea
     IniWrite, %AnimationDelay%, %SettingsFile%, Settings, AnimationDelay
     IniWrite, %SelectRodDuration%, %SettingsFile%, Settings, SelectRodDuration
     IniWrite, %CastingMode%, %SettingsFile%, Settings, CastingMode
@@ -909,6 +908,7 @@ LoadSettings() {
     IniRead, AutoSelectRod, %SettingsFile%, Settings, AutoSelectRod, 0
     IniRead, AutoZoomIn, %SettingsFile%, Settings, AutoZoomIn, 0
     IniRead, BagSpam, %SettingsFile%, Settings, BagSpam, 0
+    IniRead, ExtendTopArea, %ExtendTopArea%, Settings, ExtendTopArea, 0
     IniRead, AnimationDelay, %SettingsFile%, Settings, AnimationDelay, 300
     IniRead, SelectRodDuration, %SettingsFile%, Settings, SelectRodDuration, 350
     IniRead, CastingMode, %SettingsFile%, Settings, CastingMode, Normal
@@ -941,6 +941,8 @@ LoadSettings() {
         AutoZoomIn := 0
     if (BagSpam = "ERROR" || BagSpam = "")
         BagSpam := 0
+    if (ExtendTopArea = "ERROR" || ExtendTopArea = "")
+        ExtendTopArea := 0
 
     GuiControl,, BarColor, %BarColor%
     GuiControl,, BarColor2, %BarColor2%
@@ -959,6 +961,7 @@ LoadSettings() {
     GuiControl,, AutoSelectRod, %AutoSelectRod%
     GuiControl,, AutoZoomIn, %AutoZoomIn%
     GuiControl,, BagSpam, %BagSpam%
+    GuiControl,, ExtendTopArea, %ExtendTopArea%
     GuiControl,, AnimationDelay, %AnimationDelay%
     GuiControl,, SelectRodDuration, %SelectRodDuration%
     GuiControl, ChooseString, CastingMode, %CastingMode%
@@ -1029,9 +1032,6 @@ LoadGlobalSettings() {
     GuiControl,, EquipmentBagKey, %EquipmentBagKey%
     GuiControl,, HotkeyState, %HotkeyState%
 
-    GuiControl, Hide, AddRodName
-    GuiControl, Hide, AddRodConfirmButton
-    GuiControl, Hide, AddRodCancelButton
 
     ; Bind the hotkeys on load (always on in this version)
     Hotkey, %StartKey%, StartMacro, On
@@ -1138,10 +1138,14 @@ GetCurrentTime() {
 Calculations:
     ; Check if Roblox is running
     if !WinExist("ahk_exe RobloxPlayerBeta.exe") {
-        WindowLeft := 0
-        WindowTop := 0
-        WindowWidth := A_ScreenWidth
-        WindowHeight := A_ScreenHeight
+        ; Get usable area / full screen if Roblox not found
+        SysGet, MonitorPrimary, MonitorPrimary
+        SysGet, WorkArea, MonitorWorkArea, %MonitorPrimary%
+
+        WindowLeft := WorkAreaLeft
+        WindowTop := WorkAreaTop
+        WindowWidth := WorkAreaRight - WorkAreaLeft
+        WindowHeight := WorkAreaBottom - WorkAreaTop
     } else {
         WinActivate, Roblox
         WinGetPos, WindowLeft, WindowTop, WindowWidth, WindowHeight, ahk_exe RobloxPlayerBeta.exe
@@ -1181,15 +1185,19 @@ Calculations:
     ToolTip19 := (WindowHeight/2)+(20*9)
     ToolTip20 := (WindowHeight/2)+(20*10)
 
-    ClickShakeLeft := WindowWidth/4
-    ClickShakeRight := WindowWidth/1.2736
-    ClickShakeTop := WindowHeight/8
-    ClickShakeBottom := WindowHeight/1.3409
+    ClickShakeLeft := WindowWidth * 0.1041
+    ClickShakeTop := WindowHeight * 0.0592
+    ClickShakeRight := WindowWidth * 0.8958
+    ClickShakeBottom := WindowHeight * 0.7994
 
-    FishBarLeft := WindowWidth/3.3160
-    FishBarRight := WindowWidth/1.4317
-    FishBarTop := WindowHeight/1.2
-    FishBarBottom := WindowHeight/1.1512
+    FishBarLeft := WindowWidth * 0.2844
+    FishBarTop := WindowHeight * 0.8377
+    FishBarRight := WindowWidth * 0.7141
+    FishBarBottom := WindowHeight * 0.8753
+
+    if (ExtendTopArea) {
+        FishBarTop := WindowHeight * 0.7686
+    }
 
     FishBarToolTipHeight := WindowHeight/1.0626
 
@@ -1203,7 +1211,7 @@ Calculations:
     ToolTip, %WindowWidth% %WindowHeight%, %WindowWidth%, %WindowHeight%, 18
 
     ToolTip, Made By Catman2608, %ToolTipX%, %ToolTip1%, 1
-    ToolTip, Solar Fishing Lite V2026.12.1 | %ActiveConfig%, %ToolTipX%, %ToolTip2%, 2
+    ToolTip, Solar Fishing Lite V2026.12.2 | %ActiveConfig%, %ToolTipX%, %ToolTip2%, 2
     ToolTip, Runtime: 0h 0m 0s, %ToolTipX%, %ToolTip3%, 3
 
     ToolTip, Press "%StartKey%" to start, %TooltipX%, %Tooltip4%, 4
